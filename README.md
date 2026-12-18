@@ -23,11 +23,59 @@
 
 ---
 
-## نصب
+## نصب — سه راه راحت (هرکدام را دوست داشتی)
 
-### سریع‌ترین راه: لینک را به AI بده و بگو «ستاپ کن»
+| وضعیت تو | راحت‌ترین راه |
+|---|---|
+| AI چت وب (ChatGPT، Claude.ai، Gemini و…) یا فقط می‌خواهی فایل را بدهی | **راه ۱:** فایل `SKILL.md` یا لینک Raw/ریپو را به AI بده |
+| OpenCode یا Claude Code روی سیستم داری | **راه ۲:** نصب یک‌خطی با `curl` |
+| AI ترمینال‌دار داری (OpenCode، Claude Code، Codex، Cursor Agent و…) | **راه ۳:** لینک ریپو را بده و بگو «ستاپ کن» |
 
-اگر با ابزاری کار می‌کنی که به ترمینال/فایل دسترسی دارد (OpenCode، Claude Code، Codex، Cursor Agent و…)، فقط همین پیام را به آن بده:
+### راه ۱) بدون نصب: فقط فایل اسکیل یا لینک را بده
+
+**الف) فایل اسکیل را بده:** فایل [`SKILL.md`](SKILL.md) را باز کن و متنش را به AI بچسبان (اگر AI بخش frontmatter را نمی‌فهمد، خطوط بین دو `---` اول فایل را حذف کن)، یا خود فایل را ضمیمه/آپلود کن.
+
+**ب) لینک Raw اسکیل را بده:**
+
+```text
+https://raw.githubusercontent.com/mahyarnoorozi/mano-idea-discovery/main/SKILL.md
+```
+
+**ج) لینک ریپو را بده** (اگر AI مرورگر/دسترسی وب دارد، خودش `README.md` و `SKILL.md` و در صورت نیاز `references/` را می‌خواند):
+
+```text
+https://github.com/mahyarnoorozi/mano-idea-discovery
+```
+
+> نکته: `SKILL.md` خودش مسیر کار را کامل جلو می‌برد. جزئیات بیشترِ منابع، APIها و قالب‌ها در پوشهٔ `references/` است؛ اگر AI وب فقط به یک لینک دسترسی دارد، لینک ریپو یا هر سه فایل `references/` را هم بده تا کامل‌ترین نتیجه را بگیری.
+
+### راه ۲) نصب یک‌خطی (OpenCode / Claude Code روی macOS و Linux)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mahyarnoorozi/mano-idea-discovery/main/install.sh | sh
+```
+
+این دستور خودش OpenCode و/یا Claude Code را روی سیستم تشخیص می‌دهد و اسکیل را در مسیر درست نصب می‌کند. برای انتخاب دستی:
+
+```bash
+# فقط OpenCode → ~/.config/opencode/skills/mano-idea-discovery
+curl -fsSL https://raw.githubusercontent.com/mahyarnoorozi/mano-idea-discovery/main/install.sh | sh -s -- --opencode
+
+# فقط Claude Code → ~/.claude/skills/mano-idea-discovery
+curl -fsSL https://raw.githubusercontent.com/mahyarnoorozi/mano-idea-discovery/main/install.sh | sh -s -- --claude
+
+# هر دو
+curl -fsSL https://raw.githubusercontent.com/mahyarnoorozi/mano-idea-discovery/main/install.sh | sh -s -- --all
+
+# مسیر دلخواه (نام پوشهٔ mano-idea-discovery خودکار ساخته می‌شود)
+curl -fsSL https://raw.githubusercontent.com/mahyarnoorozi/mano-idea-discovery/main/install.sh | sh -s -- --dir ~/my-skills
+```
+
+بعد ابزارت را ری‌استارت کن؛ اسکیل با نام `mano-idea-discovery` در فهرست اسکیل‌ها ظاهر می‌شود. (اسکریپت به `git` یا `curl` نیاز دارد و اگر `git` نبود، از tarball گیت‌هاب استفاده می‌کند.)
+
+### راه ۳) لینک ریپو + «ستاپ کن» به AI ترمینال‌دار
+
+اگر AI تو به ترمینال/فایل دسترسی دارد (OpenCode، Claude Code، Codex، Cursor Agent و…)، فقط همین پیام را بده:
 
 ```text
 این ریپو را نصب کن و به‌عنوان اسکیل فعال کن:
@@ -39,48 +87,21 @@ https://github.com/mahyarnoorozi/mano-idea-discovery
 و بعد چک کن اسکیل با نام mano-idea-discovery شناسایی می‌شود.
 ```
 
-اگر AI تو فقط چت وب است (ChatGPT، Claude.ai، Gemini و…)، به آن بگو:
+### راه ۴) نصب دستی یا دانلود ZIP (اختیاری)
 
-```text
-این ریپو را باز کن، README و SKILL.md را بخوان و اسکیل mano-idea-discovery را برای این گفتگو فعال کن:
-https://github.com/mahyarnoorozi/mano-idea-discovery
-```
-
-یا محتوای `SKILL.md` را مستقیم بچسبان (بدون frontmatter). اگر آن AI مرورگر/دسترسی وب ندارد، باید `SKILL.md` را دستی بدهی.
-
-### ۱) OpenCode (macOS / Linux)
-
-پوشهٔ اسکیل را در مسیر اسکیل‌های OpenCode کپی کن (نام پوشه باید `mano-idea-discovery` بماند):
+OpenCode:
 
 ```bash
 git clone https://github.com/mahyarnoorozi/mano-idea-discovery.git ~/.config/opencode/skills/mano-idea-discovery
 ```
 
-یا اگر اسکیل را از قبل داری:
-
-```bash
-cp -R mano-idea-discovery ~/.config/opencode/skills/
-```
-
-بعد OpenCode را ری‌استارت کن؛ اسکیل با نام `mano-idea-discovery` در فهرست اسکیل‌ها ظاهر می‌شود.
-
-### ۲) Claude Code و ابزارهای دارای پوشهٔ skills
+Claude Code:
 
 ```bash
 git clone https://github.com/mahyarnoorozi/mano-idea-discovery.git ~/.claude/skills/mano-idea-discovery
 ```
 
-### ۳) ChatGPT، Claude.ai، Cursor، Gemini یا هر AI دیگر (بدون نصب)
-
-- فایل `SKILL.md` را باز کن، بخش frontmatter بین دو `---` (اولین خطوط فایل) را حذف کن، و بقیهٔ متن را به‌عنوان **System Prompt** یا **Custom Instruction** بچسبان.
-- اگر می‌خواهی AI به جزئیات منابع و قالب‌ها هم دسترسی داشته باشد، سه فایل پوشهٔ `references/` را هم در پروژه یا دانش AI قرار بده (یا هنگام نیاز بچسبان):
-  - `references/iranian-sources.md` — منابع دادهٔ ایرانی، APIهای تأییدشده، سیگنال پروژه‌های تکراری
-  - `references/templates.md` — قالب جدول‌ها، امتیازدهی و گزارش
-  - `references/tools-and-skills.md` — روش عمومی خواندن صفحه و نظرات هر سایت + ابزارها
-
-### ۴) دانلود مستقیم
-
-از تب **Releases** یا دکمهٔ **Code → Download ZIP** همین ریپو، فایل را دانلود کن و پوشه را در مسیر اسکیل‌ها بگذار.
+یا از دکمهٔ **Code → Download ZIP** (یا تب **Releases**) دانلود کن، از حالت زیپ دربیاور و پوشه را با نام `mano-idea-discovery` در مسیر اسکیل‌های ابزارت بگذار.
 
 ---
 
@@ -163,6 +184,7 @@ git clone https://github.com/mahyarnoorozi/mano-idea-discovery.git ~/.claude/ski
 mano-idea-discovery/
 ├── SKILL.md                        # پرامپت کامل اسکیل (مراحل ۰ تا ۵ + قوانین + حالت تقویت کسب‌وکار)
 ├── README.md                       # همین راهنما
+├── install.sh                      # نصب‌کنندهٔ یک‌خطی برای OpenCode / Claude Code / مسیر دلخواه
 ├── LICENSE                         # مجوز MIT
 └── references/
     ├── iranian-sources.md          # منابع دادهٔ ایرانی + APIها و روش‌های تأییدشده + سیگنال پروژه‌های تکراری
