@@ -25,6 +25,29 @@
 
 ## نصب
 
+### سریع‌ترین راه: لینک را به AI بده و بگو «ستاپ کن»
+
+اگر با ابزاری کار می‌کنی که به ترمینال/فایل دسترسی دارد (OpenCode، Claude Code، Codex، Cursor Agent و…)، فقط همین پیام را به آن بده:
+
+```text
+این ریپو را نصب کن و به‌عنوان اسکیل فعال کن:
+https://github.com/mahyarnoorozi/mano-idea-discovery
+
+پوشه را در مسیر اسکیل‌های همین ابزار بگذار
+(OpenCode: ~/.config/opencode/skills/mano-idea-discovery
+ · Claude Code: ~/.claude/skills/mano-idea-discovery)
+و بعد چک کن اسکیل با نام mano-idea-discovery شناسایی می‌شود.
+```
+
+اگر AI تو فقط چت وب است (ChatGPT، Claude.ai، Gemini و…)، به آن بگو:
+
+```text
+این ریپو را باز کن، README و SKILL.md را بخوان و اسکیل mano-idea-discovery را برای این گفتگو فعال کن:
+https://github.com/mahyarnoorozi/mano-idea-discovery
+```
+
+یا محتوای `SKILL.md` را مستقیم بچسبان (بدون frontmatter). اگر آن AI مرورگر/دسترسی وب ندارد، باید `SKILL.md` را دستی بدهی.
+
 ### ۱) OpenCode (macOS / Linux)
 
 پوشهٔ اسکیل را در مسیر اسکیل‌های OpenCode کپی کن (نام پوشه باید `mano-idea-discovery` بماند):
